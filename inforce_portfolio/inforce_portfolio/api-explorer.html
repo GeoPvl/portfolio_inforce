@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub REST API Изследовател | Георги - INFORCE</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">./</span>
+                <span class="brand-text">georgi-portfolio</span>
+                <span class="badge">кандидат: Георги</span>
+            </a>
+            <nav class="nav-links" aria-label="Основна навигация">
+                <a href="index.html" class="nav-link">01. Начало &amp; План</a>
+                <a href="api-explorer.html" class="nav-link active">02. GitHub REST API</a>
+                <a href="ai-coach.html" class="nav-link">03. AI Ментор &amp; Тест</a>
+            </nav>
+            <button id="theme-toggle" type="button" class="btn-secondary btn-sm">
+                <span class="theme-text">Тема: Тъмна</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="card">
+            <div class="card-header">
+                <div class="card-header-title">
+                    <h2>02. Външен REST API Интеграционен Модул (GitHub API)</h2>
+                    <span class="subtext">// Асинхронни fetch заявки, филтриране и обработка на грешки</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    Тази страница извлича реални данни чрез публичния <strong>GitHub REST API</strong>. Можете да потърсите произволен разработчик, да филтрирате публичните му хранилища по език за програмиране и да добавяте интересни проекти директно към вашия учебен план.
+                </p>
+
+                <form id="github-search-form" class="search-form" novalidate>
+                    <div class="form-group">
+                        <input type="text" id="github-username" value="torvalds" placeholder="Въведете GitHub потребителско име (напр. microsoft, dotnet, torvalds)..." autocomplete="off">
+                        <select id="language-filter" aria-label="Филтър по език">
+                            <option value="all">Всички езици</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Зареди профил</button>
+                    </div>
+                </form>
+
+                <div id="api-status" class="status-banner info hidden" role="status"></div>
+                <div id="api-error" class="error-message hidden" role="alert"></div>
+
+                <div id="github-profile" class="profile-banner hidden"></div>
+                <div id="repos-grid" class="cards-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Георги | Стажантска задача INFORCE 2026 | Външен REST API &amp; Обработка на грешки</p>
+        </div>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>
