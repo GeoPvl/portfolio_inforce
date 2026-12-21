@@ -18,7 +18,7 @@
     const progressBarFill = document.getElementById('progress-bar-fill');
 
     function initTracker() {
-        if (!goalForm) return;
+        if (!goalForm) return "Error: No goal form found.";
         goals = window.PortfolioStorage.getGoals();
         bindEvents();
         render();
@@ -28,7 +28,7 @@
         const result = window.PortfolioStorage.addGoalItem(text);
         if (!result.ok) {
             showError(result.error);
-            return;
+            return "Error: Couldn't add goal.";
         }
         hideError();
         goals = result.goals;
@@ -38,7 +38,7 @@
 
     function toggleGoalStatus(id) {
         const target = goals.find((g) => g.id === id);
-        if (!target) return;
+        if (!target) return "Error: No target found to toggle.";
         target.completed = !target.completed;
         window.PortfolioStorage.saveGoals(goals);
         render();
@@ -46,7 +46,7 @@
 
     function deleteGoal(id) {
         const target = goals.find((g) => g.id === id);
-        if (!target) return;
+        if (!target) return "Error: No target found to delete.";
 
         if (confirm(`Сигурни ли сте, че искате да изтриете целта:\n"${target.text}"?`)) {
             goals = goals.filter((g) => g.id !== id);
@@ -56,7 +56,7 @@
     }
 
     function clearAllGoals() {
-        if (goals.length === 0) return;
+        if (goals.length === 0) return "Error: No goals found.";
         if (confirm('Сигурни ли сте, че искате да изтриете ВСИЧКИ учебни цели?')) {
             goals = [];
             window.PortfolioStorage.saveGoals(goals);
