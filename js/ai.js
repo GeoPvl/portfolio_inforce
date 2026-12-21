@@ -146,7 +146,7 @@
     };
 
     function initAiPage() {
-        if (!aiForm) return;
+        if (!aiForm) return "Error: No AI Form found.";
 
         const savedKey = window.PortfolioStorage.getUserApiKey();
         if (savedKey && apiKeyInput) {
@@ -290,7 +290,7 @@
     }
 
     function renderQuiz(quiz) {
-        if (!quiz) return;
+        if (!quiz) return "Error: No Quiz found.";
 
         const panel = document.createElement('div');
         panel.className = 'panel';
