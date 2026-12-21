@@ -12,14 +12,14 @@
     let fetchedRepos = [];
 
     function initApiPage() {
-        if (!searchForm) return;
+        if (!searchForm) return "Error: No searchForm found.";
 
         searchForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const username = usernameInput.value.trim();
             if (!username) {
                 showApiError('Моля, въведете валидно GitHub потребителско име.');
-                return;
+                return "Error: Please insert a valid github username.";
             }
             fetchGitHubData(username);
         });
@@ -72,6 +72,7 @@
                 ? 'Мрежова грешка: Проверете интернет връзката си и опитайте отново.'
                 : err.message;
             showApiError(message);
+            return "Error: No internet, please check your internet connection and try again."
         }
     }
 
@@ -134,7 +135,7 @@
             empty.className = 'empty-state';
             empty.textContent = 'Няма намерени публични хранилища по зададения критерий.';
             reposGrid.appendChild(empty);
-            return;
+            return "Error: No projects found.";
         }
 
         filtered.forEach((repo) => {
